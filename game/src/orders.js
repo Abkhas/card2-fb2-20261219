@@ -44,7 +44,7 @@ export function pricedOptions(order, mods) {
   return [
     {
       key: 'steal', n: 1, label: 'STEAL', cost: 0,
-      effect: `draw ${1 + (mods.draw || 0)} · plate +3`,
+      effect: `draw ${1 + (mods.draw || 0)} · a free plate card`,
       loss: `she gains +${stealIncoming} INCOMING`,
     },
     {

@@ -231,8 +231,10 @@ export function chooseOption(state, n) {
     state.rival.life -= state.order.damage + (mods.order || 0);
   } else if (option.key === 'steal') {
     draw(state, 'player', RULES.stealDraw + (mods.draw || 0));
-    state.plate.push(...[]);
-    state.player.pendingPlate = (state.player.pendingPlate || 0) + RULES.stealPlate;
+    const limit = RULES.plateSlots + (mods.plateSlots || 0);
+    const lifted = state.player.hand.pop();
+    if (lifted && state.plate.length < limit) state.plate.push({ ...lifted, live: 'steam' });
+    else if (lifted) state.player.hand.push(lifted);
     state.rival.pendingIncoming = (state.rival.pendingIncoming || 0) + Math.max(0, RULES.stealIncoming - (mods.steal || 0));
   } else {
     state.player.life -= state.order.life;
