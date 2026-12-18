@@ -6,7 +6,7 @@ import {
   endPlayerTurn, finishRivalTurn, applyRivalPlan, incomingFor,
 } from './duel.js';
 import { planRivalTurn } from './rival-ai.js';
-import { botPlan, chooseOrder } from './bot.js';
+import { botPlan } from './bot.js';
 import { renderTable } from './render-table.js';
 import { titleHTML, victoryHTML, defeatHTML } from './render-screens.js';
 import { fxSpin, fxFloat, fxDeal, fxChainPop } from './fx.js';
@@ -225,7 +225,10 @@ export function pickOption(n) {
 export function endTurn() {
   const duel = app.duel;
   if (!duel || duel.over || app.busy) return;
-  if (!duel.optionChosen) chooseOption(duel, chooseOrder(duel));
+  if (!duel.optionChosen) {
+    setToast('Pick 1, 2 or 3 first: the peddler wants an answer.');
+    return;
+  }
   const before = cloneState(duel);
   endPlayerTurn(duel);
   fxFloat(stage, 512, 300, `-${before.player.life - duel.player.life}`, '#c81f1f');
